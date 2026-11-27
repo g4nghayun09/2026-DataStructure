@@ -1,0 +1,47 @@
+<html>
+
+<head>
+    <title>강아지 찾기</title>
+</head>
+
+<body>
+    <script>
+        function solution(s, e) {
+            let level = 0;
+            let arr = [];
+            arr.push(s);
+            let bool = false;
+            function BFS(x) {
+                level++;
+                for (y of arr) {
+                    if (y == x) {
+                        bool = true;
+                    }
+                }
+                if(x==e) {
+                    return level;
+                }
+                if (bool || x > e) {
+                    return;
+                }
+                else {
+                    arr.push(s + 1);
+                    BFS(s + 1);
+                    arr.push(s - 1);
+                    BFS(s - 1);
+                    arr.push(s + 5);
+                    BFS(s + 5);
+                    level--;
+                }
+            }
+            BFS(s);
+
+            return level;
+        }
+        console.log(solution(5, 14)); // 3
+        console.log(solution(8, 3)); // 5
+        console.log(solution(38, 360)); // 66
+    </script>
+</body>
+
+</html>
