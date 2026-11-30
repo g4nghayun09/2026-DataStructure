@@ -1,0 +1,46 @@
+<html>
+
+<head>
+    <title>강아지 찾기</title>
+</head>
+
+<body>
+    <script>
+        function solution(s, e) {
+            let level = 0;
+            let ch = Array.from({ length: 1000 }, () => 0);
+            let dis = Array.from({ length: 10000 }, () => 0);
+            let queue = [];
+
+            ch[s] = 1;
+            queue.push(s);
+            dis[s] = 0;
+
+            while (queue.length) {
+                let x = queue.shift();
+
+                for (let nx of [x - 1, x + 1, x + 5]) {
+                    if (nx == e) {
+                        console.log(ch);
+                        console.log(dis);
+                        return dis[x] + 1;
+                    }
+
+                    if (nx > 0 && nx <= 20 && ch[nx] === 0) {
+                        ch[nx] = 1;
+                        queue.push(nx);
+                        dis[nx] = dis[x] + 1;
+                    }
+                }
+
+            }
+
+            return level;
+        }
+        console.log(solution(5, 14)); // 3
+        console.log(solution(8, 3)); // 5
+        console.log(solution(38, 360)); // 66
+    </script>
+</body>
+
+</html>
