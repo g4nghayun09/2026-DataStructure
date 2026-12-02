@@ -6,38 +6,36 @@
 
 <body>
     <script>
-        function solution(arr) {
+        function solution(board) {
             let answer = 0;
-            let ch = [
-                [0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0]
-            ];
+            let dx = [-1, -1, 0, 1, 1, 1, 0, -1];
+            let dy = [0, 1, 1, 1, 0, -1, -1, -1];
 
-            let dx = [-1, 0, 1, 0];
-            let dy = [0, 1, 0, -1];
-
-            function DFS(x, y){
-                if(ch[x][y]==0) {
-                    
-                }
-                else {
-                    return;
-                }
-            }
+            function DFS(x, y) {
+                board[x][y] = 0;
+                for (let k = 0; k < 8; k++) {
+                    let nx = x + dx[k];
+                    let ny = y + dy[k];
+                    if( nx >= 0 && nx < board.length && ny >= 0 && ny < board.length && board[nx][ny] == 1) {
+                        console.log(nx, ny);
+                        DFS(nx, ny);
+                    }
+                } // for
+            } // DFS
             DFS(0, 0);
 
-            for(let i=0; i<arr.length; i++) {
-                for(let j=0; j<arr.length; j++) {
-                    if(arr[i][j]==1) {
+            for (let i = 0; i < board.length; i++) {
+                for (let j = 0; j < board.length; j++) {
+                    if (board[i][j] == 1) {
+                        answer++;
                         DFS(i, j);
-                    }
-                }
-            }
+                        console.log("---------------------------")
+                    } // if
+                } // for
+            } // for
+
+
+
             return answer;
 
         }
