@@ -1,0 +1,59 @@
+<html>
+
+<head>
+    <title>삽입 정렬 - 카카오 기출문제</title>
+</head>
+
+<body>
+    <script>
+        function solution(size, arr) {
+            let answer = Array.from({ length: size }, () => 0);
+
+            for (let x of arr) {
+                // console.log(x);
+                let position = -1;
+                for (let i = 0; i < size; i++) {
+                    if (x === answer[i]) {
+                        position = i;
+                    }
+                }
+
+                // // miss 판단
+                // if(position === -1) {
+                //     for(let j=size-1; j>0; j--) {
+                //         answer[j] = answer[j-1];
+                //     }
+                // }
+
+                // // hit 판단
+                // else {
+                //     for(let k=position; k>=0; k--) {
+                //         answer[k] = answer[k-1];
+                //     }
+                // } // else
+                // answer[0] = x;
+
+                // miss 판단
+                if (position === -1) {
+                    answer.pop();
+                    answer.unshift(x);
+                }
+
+                // hit 판단
+                else {
+                    answer.splice(position, 1);
+                    answer.unshift(x);
+                } // else
+                
+
+                console.log(answer);
+            } // for x
+
+            return answer;
+        }
+        let arr = [1, 2, 3, 2, 6, 2, 3, 5, 7];
+        console.log(solution(5, arr));
+    </script>
+</body>
+
+</html>
